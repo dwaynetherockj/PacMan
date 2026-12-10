@@ -78,10 +78,26 @@ All three games are built from the same file (`study_game.py`) and log in exactl
 | `analyse_sessions.py` | Reads the game logs and summarises each game (scores, lives, speeds) |
 | `make_figures.py` | Makes all paper and appendix figures from the results and survey files |
 | `check_speed.py` | Measures the ghosts' real speed in pixels per tick (2.0 / 1.5 / 2.5) |
+| `file_sessions.py` | Run after each player finishes: moves their three game logs into a folder under their ID |
+
+**Testing the adaptive system with bots** (no window needed)
+| File | What it does |
+|---|---|
+| `test_adaptation.py` | A bot plays weak for five lives, then strong: shows the controller switch from easy to hard |
+| `test_controller.py` | One bot game: prints each guess and the ghost speed it set |
+| `test_plan_b.py` | Weak and strong bots play full games: checks the right speed is set and that it changes how often they are caught |
+| `run_bot_games.py` | Bots of each skill level play the original game: checks weaker bots do worse |
 
 **Earlier experiments (not used in the final study)**
-Reinforcement-learning ghost training: `rl_env/pacman_ghost_env.py`, `train.py`,
-`train_vs_bots.py`, `train_cohort.py`, `evaluate_cohorts.py`.
+The project first tried training the ghosts with reinforcement learning (PPO, Stable-Baselines3).
+These files are kept as a record of that work:
+- Environment and checks: `rl_env/pacman_ghost_env.py`, `rl_env/maze_distance.py`, `smoke_test.py`, `test_env.py`
+- Training: `train.py`, `train_experiment.py`, `train_curriculum.py`, `train_vs_bots.py`, `train_cohort.py`
+- Evaluation: `evaluate_blinky.py`, `evaluate_experiment.py`, `evaluate_cohorts.py`, `measure_catch_time.py`,
+  `test_single_distance.py`, `test_distance_diagnostic.py`, `test_mode_diagnostic.py`
+- Saved models and results: `solo_*.zip`, `solo_*_stats.pkl`, `results_*.csv`
+
+Running these also needs `stable-baselines3`, `gymnasium` and `torch`.
 
 ---
 
